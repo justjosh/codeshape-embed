@@ -75,7 +75,7 @@ npm run build   # dist/codeshape-embed.min.js
 open examples/demo.html
 ```
 
-Changes to `codeshape.mjs` are kept small and self-contained so they can be offered upstream. Everything this fork adds lives in `lib/`, `index.mjs`, `skill/` and `test/`.
+Changes to `codeshape.mjs` are kept small and self-contained so they can be offered upstream. Everything this fork adds lives in `lib/`, `index.mjs`, `skill/` and `test/`. Findings, ideas and to-dos are in [NOTES.md](NOTES.md).
 
 ## Credits
 
