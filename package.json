@@ -21,8 +21,7 @@
     "cli",
     "vstf",
     "readability",
-    "claude",
-    "obsidian"
+    "claude"
   ],
   "devDependencies": {
     "esbuild": "^0.24.2"

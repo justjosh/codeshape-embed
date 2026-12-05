@@ -6,9 +6,9 @@ Read prose like code: one clause per line, indented by structure, with colour on
 
 codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/codeshape-open). It adds three things:
 
-- **Importance markers.** Wrap a phrase in `==double equals==` (Obsidian's highlight syntax) or `**bold**` and it renders as a highlighted key idea. The engine colours grammar; the markers let an author, or an AI writing the text, flag *meaning*.
+- **Importance markers.** Wrap a phrase in `==double equals==` (the same as Obsidian highlights) or `**bold**` and it renders as a highlighted key idea. The engine colours grammar; the markers let an author, or an AI writing the text, flag *meaning*.
 - **An embeddable renderer.** One script tag turns every `<pre data-cs>` on a page into shaped prose that fits its container, follows light and dark mode, and folds by paragraph.
-- **A DOM-free package API** for Node, bundlers and plugins (an Obsidian plugin is planned as a separate repo).
+- **A DOM-free package API** for Node, bundlers and editor plugins.
 
 ## Use it on a page
 
