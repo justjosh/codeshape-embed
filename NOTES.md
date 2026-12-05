@@ -13,6 +13,7 @@ Findings, ideas and to-dos for codeshape-embed. Keep it short; move anything big
 
 - **Obsidian plugin** (separate repo): render ```` ```codeshape ```` blocks with `shape()` + `rowsToHTML()`; reuse the theme's `--bold-color` / `--bold-weight` so key ideas look like bold does in the vault; `**bold**` is already a key-idea marker, so existing notes work as-is. Later: a reading-view toggle for whole notes, auto width from pane width, folding and `j`/`k` keys.
 - **Key-idea style option:** bold + colour (no background) as an alternative to the highlight look.
+- **LLM-extendable labels:** the fixed word lists are incomplete (no *albeit*, *given that*; no negations like *fails to*, *lacks*). Cheapest option: an optional header line per block, e.g. `@joiners: albeit, given that` / `@negations: fails to, lacks`, merged into the engine's lists for that block (a few tokens per answer). Pair with `|` break hints where the rules miss a clause split. Avoid per-word inline labels: they cost tokens on every occurrence.
 - **Publish to npm** if anything outside a script tag needs it.
 - **Better breaks:** the rule engine sometimes misses a split (e.g. "This matters because…" stays on one line because the opening clause is under 14 characters). A model-based splitter such as SemBr could be an optional mode.
 
