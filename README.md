@@ -20,6 +20,17 @@ Plain prose goes here. Mark the ==key idea== in each paragraph.
 <script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
+### Choosing a style
+
+Reading style is the default, so a plain `<pre data-cs>` gives you that. Add `data-style="code"` for the code look:
+
+```html
+<pre data-cs>                     <!-- reading: page font, headings, no line numbers -->
+<pre data-cs data-style="code">   <!-- code: monospace, numbered lines -->
+```
+
+Each block on a page can use either style. From code, pass `style`: `renderHTML(text, { style: "code" })`. With Claude, ask for it: "/codeshape in code style".
+
 Optional attributes on the `<pre>`:
 
 | Attribute | Values | Default |
@@ -40,14 +51,16 @@ import { shape, renderHTML, toText, CSS } from "codeshape-embed";
 
 const { rows } = shape("Some prose with a ==key idea== in it.", { width: 56 });
 console.log(toText(rows));          // plain, indented text
-const html = renderHTML(text);      // HTML string; add CSS once to style it
+const html = renderHTML(text);                      // reading style (default)
+const code = renderHTML(text, { style: "code" });   // code style
+// Both return an HTML string; add CSS once to style it.
 ```
 
 `shape` and `renderHTML` don't touch the DOM, so they run in Node, workers and editor plugins.
 
 ## Use it with Claude
 
-`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` or "codeshape this".
+`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` or "codeshape this"; it answers in reading style unless you ask for "code style".
 
 ## Colour key
 
