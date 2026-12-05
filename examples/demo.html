@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codeshape-embed demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  body.dark { color: #e8e8e8; background: #1b1b1b; }
+  h1 { font-weight: 500; font-size: 1.3rem; }
+  p.note { color: #777; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>codeshape-embed: read prose like code</h1>
+<p class="note">Click a paragraph's first line to fold it. Resize the window and the line width follows.</p>
+
+<pre data-cs>
+Spring Boot auto-configuration works by scanning the classpath for known libraries, then registering ==beans== conditionally (only when you haven't already defined one of the same type yourself). So the rule of thumb is simple: declare a bean yourself and the default backs off.
+
+The JVM loads classes lazily, which means ==static initialisers== run only when a class is first used. This matters because **a slow initialiser** can stall the first request that touches it, and it will not show up in startup profiling. In 2024, NASA's "Mars Sample Return" review called this kind of issue a schedule risk; see https://example.com/review for details.
+</pre>
+
+<script src="../dist/codeshape-embed.min.js"></script>
+</body>
+</html>

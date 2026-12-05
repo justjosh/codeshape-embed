@@ -6,7 +6,7 @@ Paste a wall of text and it is relaid so it is easier to scan: one idea per line
 
 **If this helps you read, please star the repo.**
 
-![codeshape-open reshaping a short essay](screenshot.png)
+![codeshape-open reshaping a short essay](../screenshot.png)
 
 ## Formatting rules
 
