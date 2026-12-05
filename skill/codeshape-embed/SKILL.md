@@ -37,7 +37,7 @@ and at commas once a clause is long, and indents subordinate clauses. Help it:
 - Use explicit joiners: *because, so, but, which, unless, then.* They become the visible structure.
 - Separate ideas with blank lines between paragraphs; each paragraph can be folded.
 - Keep long asides in parentheses (14+ characters); they move to their own grey line.
-- Escape nothing: write `<`, `&` and quotes as plain text. Avoid other markdown (links, inline code, italics); write URLs bare.
+- The prose sits inside HTML, so write `<` as `&lt;` and `&` as `&amp;` (the script reads the decoded text). Quotes need no escaping. Avoid other markdown (links, inline code, italics); write URLs bare.
 
 ## Marking key ideas
 
