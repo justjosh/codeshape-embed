@@ -64,7 +64,7 @@ Every colour is a CSS variable (`--cs-key`, `--cs-neg`, `--cs-name`, `--cs-num`,
 
 The engine is codeshape-open's deterministic rule set: no API calls and no model. It splits sentences, breaks before joiners and at punctuation once a clause is long enough, nests subordinate clauses deeper, and wraps at a soft word. The full rules are in [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md).
 
-The idea has a research history under the name visual-syntactic text formatting (VSTF): cascading text by grammatical structure has been studied since the mid-2000s, with mostly positive results for comprehension. This project is an independent, rule-based take on that idea.
+The idea has a research history under the name visual-syntactic text formatting (VSTF): cascading text by grammatical structure has been studied since the mid-2000s, with mostly positive results for comprehension. This project is an independent, rule-based take on that idea. See [docs/RESEARCH.md](docs/RESEARCH.md) for the evidence, including what doesn't work.
 
 ## Development
 
@@ -75,7 +75,7 @@ npm run build   # dist/codeshape-embed.min.js
 open examples/demo.html
 ```
 
-Changes to `codeshape.mjs` are kept small and self-contained so they can be offered upstream. Everything this fork adds lives in `lib/`, `index.mjs`, `skill/` and `test/`. Findings, ideas and to-dos are in [NOTES.md](NOTES.md).
+Changes to `codeshape.mjs` are kept small and self-contained so they can be offered upstream. Everything this fork adds lives in `lib/`, `index.mjs`, `skill/` and `test/`.
 
 ## Credits
 
