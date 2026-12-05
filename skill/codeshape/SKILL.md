@@ -49,6 +49,7 @@ Second paragraph.
 - No CSS, no extra markup, no inline script. The script styles itself and follows light and dark mode.
 - Put one short sentence of normal text before the widget.
 - After the widget, add text only when it carries something the widget can't: code, tables, commands, sources, or a question the user needs to answer. Never summarise or restate the widget, add caveats it already covers, or offer next steps ("let me know if…"). Usually nothing follows the widget.
+- If a code block, table or command belongs in the middle of the explanation, split the prose: widget, then the element as normal markdown, then another widget for the rest. Each widget is an extra round trip, so split only where placement matters, and use at most three widgets per reply.
 - If the visualizer is not available, answer normally in prose, written one clause per line.
 
 ## Writing for the shaper (answer mode)
