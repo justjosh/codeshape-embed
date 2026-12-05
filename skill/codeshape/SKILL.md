@@ -1,9 +1,9 @@
 ---
-name: codeshape-embed
+name: codeshape
 description: Render an answer as "prose shaped like code" (one clause per line, indented, colour-cued, key ideas highlighted) using the hosted codeshape-embed script. Use when the user says "codeshape this", "answer in codeshape", or asks for prose they can read like code.
 ---
 
-# codeshape-embed
+# codeshape
 
 You write ordinary prose. A hosted script does all of the shaping and colouring,
 so the format costs almost nothing beyond the words themselves.

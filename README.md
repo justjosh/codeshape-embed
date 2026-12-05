@@ -44,7 +44,7 @@ const html = renderHTML(text);      // HTML string; add CSS once to style it
 
 ## Use it with Claude
 
-`skill/codeshape-embed/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with "codeshape this" or "answer in codeshape".
+`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` or "codeshape this".
 
 ## Colour key
 
