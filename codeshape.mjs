@@ -235,7 +235,10 @@ function looksLikeHeading(text, group, groups, blocks) {
  * Also returns word/paragraph/sentence counts and the source text of each
  * sentence id, so a UI can jump between the input and the shaped lines.
  */
-export function reshape(input, maxLen = DEFAULT_WIDTH) {
+export function reshape(input, maxLen = DEFAULT_WIDTH, { wrap = true } = {}) {
+  // wrap: false keeps clause breaks but leaves line wrapping to the renderer
+  // (for proportional fonts, where character counts don't match widths).
+  const fit = wrap ? wrapLine : (text) => [text];
   const rows = [];
   const sidText = [];
   let para = -1;
@@ -299,7 +302,7 @@ export function reshape(input, maxLen = DEFAULT_WIDTH) {
           const marker = (raw.match(NUM_MARK_RE) || [, "-"])[1];
           sid++;
           sidText[sid] = item;
-          wrapLine(item, maxLen - 4).forEach((ln, i) =>
+          fit(item, maxLen - 4).forEach((ln, i) =>
             add({
               para,
               indent: i ? 2 : 1,
@@ -325,14 +328,14 @@ export function reshape(input, maxLen = DEFAULT_WIDTH) {
         for (const ch of splitChunks(sentence)) {
           if (ch.comment) {
             const d = Math.min(lastDepth + 1, 3);
-            wrapLine(ch.text, maxLen - d * 2).forEach((ln) =>
+            fit(ch.text, maxLen - d * 2).forEach((ln) =>
               add({ para, indent: d, kind: "comment", plain: ln, html: `<span class="c">${escapeHtml(ln)}</span>` })
             );
             continue;
           }
           for (const seg of splitClauses(ch.text)) {
             const d = firstSeg ? 0 : Math.max(1, seg.depth);
-            wrapLine(seg.text, maxLen - d * 2).forEach((ln, i) =>
+            fit(seg.text, maxLen - d * 2).forEach((ln, i) =>
               add({
                 para,
                 indent: d + (i ? 1 : 0),

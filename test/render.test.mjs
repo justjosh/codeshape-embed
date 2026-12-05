@@ -65,3 +65,39 @@ test("width aliases resolve", () => {
   assert.equal(resolveWidth(60), 60);
   assert.equal(resolveWidth("nonsense"), 56);
 });
+
+test("reading style is the default: no line numbers, reading class", () => {
+  const html = renderHTML("A short sentence.");
+  assert.match(html, /class="cs cs-reading"/);
+  assert.doesNotMatch(html, /cs-n/);
+});
+
+test("code style numbers lines; numbers can be overridden either way", () => {
+  assert.match(renderHTML("A short sentence.", { style: "code" }), /class="cs-n">1</);
+  assert.doesNotMatch(renderHTML("A short sentence.", { style: "code", numbers: false }), /cs-n/);
+  assert.match(renderHTML("A short sentence.", { numbers: true }), /cs-n/);
+});
+
+test("wrap: false keeps clause breaks but never splits a clause across rows", () => {
+  const wrapped = shape(SAMPLE, { width: 40 }).rows.filter((r) => r.kind === "prose");
+  const unwrapped = shape(SAMPLE, { width: 40, wrap: false }).rows.filter((r) => r.kind === "prose");
+  assert.ok(unwrapped.length < wrapped.length);
+  assert.ok(unwrapped.length >= 4, "clause breaks still happen");
+  assert.equal(
+    unwrapped.map((r) => r.plain).join(" "),
+    "Caffeine keeps you alert by blocking adenosine, which means the tiredness signal never quite reaches your brain. " +
+      "This matters because the adenosine keeps building while you feel fine, and when the caffeine wears off it can all act at once."
+  );
+});
+
+test("reading style drops the # from headings; code style keeps it", () => {
+  const text = "# Why bread rises\n\nYeast turns sugar into gas.";
+  assert.match(renderHTML(text), /cs-h[^>]*><span class="cs-t"><span class="h">Why bread rises/);
+  assert.match(renderHTML(text, { style: "code" }), /<span class="hash">#<\/span> Why bread rises/);
+});
+
+test("colors: false adds the plain class but keeps key-idea marks", () => {
+  const html = renderHTML("It is ==not== optional, because it matters.", { colors: false });
+  assert.match(html, /cs-plain/);
+  assert.match(html, /<mark class="key">/);
+});

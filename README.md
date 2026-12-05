@@ -4,10 +4,11 @@ Read prose like code: one clause per line, indented by structure, with colour on
 
 ![codeshape-embed rendering two paragraphs](docs/demo-light.png)
 
-codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/codeshape-open). It adds three things:
+codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/codeshape-open). It adds:
 
 - **Importance markers.** Wrap a phrase in `==double equals==` (the same as Obsidian highlights) or `**bold**` and it renders as a highlighted key idea. The engine colours grammar; the markers let an author, or an AI writing the text, flag *meaning*.
 - **An embeddable renderer.** One script tag turns every `<pre data-cs>` on a page into shaped prose that fits its container, follows light and dark mode, and folds by paragraph.
+- **Two styles.** `reading` (the default) uses the page's own font with section headings and natural wrapping, for everyday and research reading. `code` keeps codeshape's monospace, numbered look.
 - **A DOM-free package API** for Node, bundlers and editor plugins.
 
 ## Use it on a page
@@ -23,8 +24,10 @@ Optional attributes on the `<pre>`:
 
 | Attribute | Values | Default |
 | --- | --- | --- |
-| `data-width` | `auto`, `narrow` (40), `normal` (56), `wide` (76), or a number | `auto` (fits the container) |
-| `data-numbers` | `true` / `false` | `true` |
+| `data-style` | `reading` (page font, browser wrapping, section headings) or `code` (monospace, numbered lines) | `reading` |
+| `data-numbers` | `true` / `false` | off for reading, on for code |
+| `data-colors` | `true` / `false` (false keeps only the key-idea highlights) | `true` |
+| `data-width` | `auto`, `narrow` (40), `normal` (56), `wide` (76), or a number: how long a clause can get before it breaks | `auto` (fits the container) |
 
 Click the first line of a paragraph to fold it.
 

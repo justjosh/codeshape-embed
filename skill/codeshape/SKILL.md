@@ -24,6 +24,7 @@ Second paragraph.
 ```
 
 - Keep the `<script>` tag after the `<pre>`, and pin the version (`@0.1`).
+- The default is the reading style (normal font, no line numbers). Use `<pre data-cs data-style="code">` only when the user asks for the code look.
 - No CSS, no extra markup, no inline script. The script styles itself and follows light and dark mode.
 - Put one short sentence of normal text before the widget; anything that is not prose (code, tables, commands, links to click) goes in the normal reply after it.
 - If the visualizer is not available, answer normally in prose, written one clause per line.
@@ -33,7 +34,7 @@ Second paragraph.
 The shaper splits sentences, breaks before joiners (because, but, which, however)
 and at commas once a clause is long, and indents subordinate clauses. Help it:
 
-- Write full sentences in paragraphs, not bullet fragments. Short lists (`- item`) and `# Heading` lines are fine.
+- Write full sentences in paragraphs, not bullet fragments. Short lists (`- item`) are fine. For longer answers, start sections with `# Heading` lines (blank line before and after); they render as proper headings.
 - Use explicit joiners: *because, so, but, which, unless, then.* They become the visible structure.
 - Separate ideas with blank lines between paragraphs; each paragraph can be folded.
 - Keep long asides in parentheses (14+ characters); they move to their own grey line.
