@@ -44,7 +44,7 @@ export function bareWord(word) {
  * do not end a sentence.
  */
 export function splitSentences(text) {
-  const parts = text.split(/(?<=[.!?\u2026]["\u201D\u2019')\]]*)\s+(?=["\u201C\u2018(\[]?[A-Z0-9])/);
+  const parts = text.split(/(?<=[.!?\u2026]["\u201D\u2019')\]\uE001]*)\s+(?=[\uE000]?["\u201C\u2018(\[]?[\uE000]?[A-Z0-9])/);
   const out = [];
   for (const part of parts) {
     const prev = out[out.length - 1];
@@ -187,13 +187,15 @@ export function wrapLine(text, width) {
  */
 export function highlight(text, sentenceStart) {
   const RE =
-    /(https?:\/\/[^\s)]+)|(\u201C[^\u201D]{1,240}\u201D|"[^"\n]{1,240}"|\u2018[^\u2019]{1,240}\u2019)|([$€£]?\d+(?:[.,:]\d+)*(?:%|k|K|m|M|bn|B|x|st|nd|rd|th|s)?)|([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'\u2019\-]*\*?)|(\s+)|([^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g;
+    /([])|(https?:\/\/[^\s)]+)|(\u201C[^\u201D]{1,240}\u201D|"[^"\n]{1,240}"|\u2018[^\u2019]{1,240}\u2019)|([$€£]?\d+(?:[.,:]\d+)*(?:%|k|K|m|M|bn|B|x|st|nd|rd|th|s)?)|([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'\u2019\-]*\*?)|(\s+)|([^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g;
   let html = "";
   let first = sentenceStart;
   let m;
   while ((m = RE.exec(text))) {
-    const [tok, url, str, num, word, ws, punct] = m;
-    if (url) html += `<span class="u">${escapeHtml(url)}</span>`;
+    const [tok, mark, url, str, num, word, ws, punct] = m;
+    // Emphasis markers: callers may wrap spans in U+E000 ... U+E001 (private use).
+    if (mark) html += mark === "\uE000" ? '<mark class="key">' : "</mark>";
+    else if (url) html += `<span class="u">${escapeHtml(url)}</span>`;
     else if (str) html += `<span class="s">${escapeHtml(str)}</span>`;
     else if (num) html += `<span class="nu">${escapeHtml(num)}</span>`;
     else if (word) {
@@ -233,7 +235,10 @@ function looksLikeHeading(text, group, groups, blocks) {
  * Also returns word/paragraph/sentence counts and the source text of each
  * sentence id, so a UI can jump between the input and the shaped lines.
  */
-export function reshape(input, maxLen = DEFAULT_WIDTH) {
+export function reshape(input, maxLen = DEFAULT_WIDTH, { wrap = true } = {}) {
+  // wrap: false keeps clause breaks but leaves line wrapping to the renderer
+  // (for proportional fonts, where character counts don't match widths).
+  const fit = wrap ? wrapLine : (text) => [text];
   const rows = [];
   const sidText = [];
   let para = -1;
@@ -297,7 +302,7 @@ export function reshape(input, maxLen = DEFAULT_WIDTH) {
           const marker = (raw.match(NUM_MARK_RE) || [, "-"])[1];
           sid++;
           sidText[sid] = item;
-          wrapLine(item, maxLen - 4).forEach((ln, i) =>
+          fit(item, maxLen - 4).forEach((ln, i) =>
             add({
               para,
               indent: i ? 2 : 1,
@@ -323,14 +328,14 @@ export function reshape(input, maxLen = DEFAULT_WIDTH) {
         for (const ch of splitChunks(sentence)) {
           if (ch.comment) {
             const d = Math.min(lastDepth + 1, 3);
-            wrapLine(ch.text, maxLen - d * 2).forEach((ln) =>
+            fit(ch.text, maxLen - d * 2).forEach((ln) =>
               add({ para, indent: d, kind: "comment", plain: ln, html: `<span class="c">${escapeHtml(ln)}</span>` })
             );
             continue;
           }
           for (const seg of splitClauses(ch.text)) {
             const d = firstSeg ? 0 : Math.max(1, seg.depth);
-            wrapLine(seg.text, maxLen - d * 2).forEach((ln, i) =>
+            fit(seg.text, maxLen - d * 2).forEach((ln, i) =>
               add({
                 para,
                 indent: d + (i ? 1 : 0),

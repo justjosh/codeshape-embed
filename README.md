@@ -1,89 +1,104 @@
-# codeshape-open
+# codeshape-embed
 
-Read prose like code.
+Read prose like code: one clause per line, indented by structure, with colour on the words that change meaning and a highlight on the ideas that matter.
 
-Paste a wall of text and it is relaid so it is easier to scan: one idea per line, indented clauses, and colors for the words that change the meaning. It all runs in your browser, or as a small CLI. Nothing is sent to a server.
+![codeshape-embed rendering two paragraphs](docs/demo-light.png)
 
-**If this helps you read, please star the repo.**
+codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/codeshape-open). It adds:
 
-![codeshape-open reshaping a short essay](screenshot.png)
+- **Importance markers.** Wrap a phrase in `==double equals==` (the same as Obsidian highlights) or `**bold**` and it renders as a highlighted key idea. The engine colours grammar; the markers let an author, or an AI writing the text, flag *meaning*.
+- **An embeddable renderer.** One script tag turns every `<pre data-cs>` on a page into shaped prose that fits its container, follows light and dark mode, and folds by paragraph.
+- **Two styles.** `editor` (the default) keeps codeshape's monospace, numbered look. `page` uses the page's own font with section headings and natural wrapping, for everyday and research reading.
+- **A DOM-free package API** for Node, bundlers and editor plugins.
 
-## Formatting rules
+## Use it on a page
 
-The reshaper is deterministic. It does not call an API or an LLM.
-
-**Sentence splitting.** A new sentence starts after `.`, `!`, `?`, or an ellipsis, plus any trailing quotes or brackets, when the next token starts with a capital letter or a digit.
-
-**Abbreviations.** Common abbreviations do not end a sentence: `Dr.`, `Mr.`, `Mrs.`, `Ms.`, `e.g.`, `i.e.`, `U.S.`, `a.m.`, `p.m.`, month names, and similar titles, plus single-letter initials such as `J.`.
-
-**Clause breaks before joiners, with nesting depth.** A new indented line can start before a joiner when the current clause is already long enough and enough text remains:
-
-- Subordinators (`because`, `since`, `although`, `though`, `while`, `whereas`, `unless`, `until`, `if`, `when`, `whenever`, `which`, `who`, `whom`, `whose`, `where`, `before`, `after`, `once`): break if the current segment is at least 14 characters and at least 14 remain. These nest one level deeper than the line above, capped at depth 2.
-- Coordinators (`and`, `but`, `or`, `so`, `yet`, `nor`): same idea, but the current segment must be at least 24 characters. These sit at depth 1.
-- Sentence adverbs (`however`, `therefore`, `thus`, `also`, `instead`, `otherwise`, `meanwhile`, `then`, `still`, `besides`, `moreover`, `furthermore`, `anyway`): same thresholds as subordinators, at depth 1.
-
-The first segment of a sentence stays at indent 0. Later segments are at least indent 1. A trailing segment shorter than 10 characters is merged back into the line above.
-
-**Punctuation breaks.** A comma, colon, semicolon, or dash can also start a new level-1 line once the current segment is at least 18 characters and at least 12 remain.
-
-**Aside comments.** A balanced `(...)` whose inner text is at least 14 characters is pulled onto its own italic comment line, indented under the clause it came from (capped at depth 3). Short asides and unmatched parentheses stay inline.
-
-**Wrap widths.** Lines wrap to a chosen width: narrow 40, normal 56, or wide 76 characters, minus 2 characters per indent level. If the last few words of a line include a soft word (`that`, `to`, `of`, `in`, `on`, `for`, `with`, `about`, `from`, `into`, `by`, `as`, `than`, `like`), the break prefers to fall before the rightmost of those so the preposition starts the next line. Headings and list items are detected as well (markdown `#` headings, and lines starting with `-`, `*`, or `1.`).
-
-**Color legend.**
-
-- Purple: joiners and sentence adverbs (the words above)
-- Pink: negations (`not`, `no`, `never`, `nor`, `none`, `nothing`, `nobody`, `nowhere`, `cannot`, contracted negatives, `without`)
-- Blue: mid-sentence Capitalized names; bold blue for 2+ letter acronyms (`ADHD`, `NASA`)
-- Amber: numbers and simple units (`120`, `3.5%`, `$40`, `3:30`)
-- Green: quoted spans
-- Gray italic: parenthetical comment lines
-- Underlined blue: `http://` and `https://` URLs
-
-The first real token of a sentence is not treated as a name. You can turn the colors off, switch light and dark themes, change text size and spacing, fold a paragraph, or use focus mode to dim everything but the current sentence. On the page: `j`/`k` move, `f` toggles focus, `z` or Enter folds, `g`/`G` jump to the start or end.
-
-## Usage
-
-### Web page
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
+```html
+<pre data-cs>
+Plain prose goes here. Mark the ==key idea== in each paragraph.
+</pre>
+<script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
-Then visit http://127.0.0.1:8000/. Paste text on the left, or drop a `.txt` or `.md` file. The shaped output is on the right. Nothing leaves your browser.
+### Choosing a style
 
-If GitHub Pages is enabled for this repo, the same page is at https://andrewsoonqn.github.io/codeshape-open/.
+Editor style is the default, so a plain `<pre data-cs>` looks like codeshape. Add `data-style="page"` for a normal-page look:
 
-### CLI
-
-Needs Node.js. From this folder:
-
-```bash
-cat essay.txt | ./codeshape
-./codeshape --width narrow notes.md
-./codeshape -w 76 --color --numbers article.txt
+```html
+<pre data-cs>                     <!-- editor: monospace, numbered lines -->
+<pre data-cs data-style="page">   <!-- page: page font, headings, no line numbers -->
 ```
 
-Or: `node cli.mjs [options] [file]`.
+Each block on a page can use either style. From code, pass `style`: `renderHTML(text, { style: "page" })`. With Claude, add the style: "/codeshape page", or save it as your preference (see below).
 
-Options:
+Optional attributes on the `<pre>`:
 
-- `-w` / `--width`: `40`, `56`, `76`, or `narrow` / `normal` / `wide` (default 56)
-- `-n` / `--numbers`: prefix each line with a line number
-- `--color`: ANSI colors in the terminal
-- `--html`: print highlighted HTML
-- `-h` / `--help`
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-style` | `editor` (monospace, numbered lines) or `page` (page font, browser wrapping, section headings) | `editor` |
+| `data-numbers` | `true` / `false` | on for editor, off for page |
+| `data-colors` | `true` / `false` (false keeps only the key-idea highlights) | `true` |
+| `data-width` | `auto`, `narrow` (40), `normal` (56), `wide` (76), or a number: how long a clause can get before it breaks | `auto` (fits the container) |
 
-## Attribution
+Click the first line of a paragraph to fold it.
 
-Inspired by codeshape (https://codeshape.vercel.app/) by Josh Oynick (@oynickj). This is an independent open-source reimplementation and is not affiliated.
+The script also exposes `window.CodeshapeEmbed` with `mount(el, text, opts)`, `renderHTML(text, opts)`, `autoRender(root)` and the `CSS` string.
+
+## Use it from code
+
+```js
+import { shape, renderHTML, toText, CSS } from "codeshape-embed";
+
+const { rows } = shape("Some prose with a ==key idea== in it.", { width: 56 });
+console.log(toText(rows));          // plain, indented text
+const html = renderHTML(text);                      // editor style (default)
+const page = renderHTML(text, { style: "page" });   // page style
+// Both return an HTML string; add CSS once to style it.
+```
+
+`shape` and `renderHTML` don't touch the DOM, so they run in Node, workers and editor plugins.
+
+## Use it with Claude
+
+`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` (editor style) or `/codeshape page`. To make page style your default, tell Claude "remember: for codeshape, use page style"; the skill follows that saved preference.
+
+## Colour key
+
+| Colour | Meaning |
+| --- | --- |
+| Highlight, bold | Key idea (from `==markers==`) |
+| Purple | Joiners and sentence adverbs: *because, but, however, which* |
+| Pink | Negations: *not, never, without* |
+| Blue | Names; bold blue for acronyms |
+| Amber | Numbers |
+| Green | Quoted text |
+| Grey italic | Long parentheticals, pulled onto their own line |
+
+Every colour is a CSS variable (`--cs-key`, `--cs-neg`, `--cs-name`, `--cs-num`, `--cs-str`, `--cs-com`, `--cs-mark`, `--cs-guide`), as are the font (`--cs-font`), size (`--cs-size`) and line height (`--cs-leading`).
+
+## How the shaping works
+
+The engine is codeshape-open's deterministic rule set: no API calls and no model. It splits sentences, breaks before joiners and at punctuation once a clause is long enough, nests subordinate clauses deeper, and wraps at a soft word. The full rules are in [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md).
+
+The idea has a research history under the name visual-syntactic text formatting (VSTF): cascading text by grammatical structure has been studied since the mid-2000s, with mostly positive results for comprehension. This project is an independent, rule-based take on that idea. See [docs/RESEARCH.md](docs/RESEARCH.md) for the evidence, including what doesn't work.
+
+## Development
+
+```bash
+npm install
+npm test        # node:test, golden-output tests
+npm run build   # dist/codeshape-embed.min.js
+open examples/demo.html
+```
+
+Changes to `codeshape.mjs` are kept small and self-contained so they can be offered upstream. Everything this fork adds lives in `lib/`, `index.mjs`, `skill/` and `test/`.
+
+## Credits
+
+- **Concept and original tool:** [codeshape](https://codeshape.vercel.app/) by Josh Oynick ([@oynickj](https://x.com/oynickj/status/2128269100728074352)).
+- **Engine:** [codeshape-open](https://github.com/andrewsoonqn/codeshape-open) by Andrew Soon (MIT), an independent reimplementation of codeshape's rules.
+- This project is not affiliated with either.
 
 ## License
 
-The code in this repository is under the MIT License, Copyright (c) 2026 Andrew Soon. See `LICENSE`.
-
-The Geist and Geist Mono fonts in `fonts/` are by Vercel (the Geist Project Authors) and are licensed under the SIL Open Font License 1.1. See `fonts/OFL.txt`.
-
-**If this helps you read, please star the repo.**
+MIT. See [LICENSE](LICENSE). The Geist fonts in `fonts/` are by Vercel under the SIL Open Font License 1.1 (see `fonts/OFL.txt`).

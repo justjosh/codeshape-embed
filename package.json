@@ -1,29 +1,51 @@
 {
-  "name": "codeshape-open",
-  "version": "1.0.0",
-  "description": "Open-source reimplementation of codeshape: read prose like code",
+  "name": "codeshape-embed",
+  "version": "0.1.0",
+  "description": "Read prose like code: clause-per-line, indented, colour-cued text. Fork of codeshape-open with importance markers and an embeddable renderer.",
   "type": "module",
   "bin": {
     "codeshape": "./cli.mjs"
   },
   "scripts": {
-    "start": "python3 -m http.server 8000"
+    "start": "python3 -m http.server 8000",
+    "build": "esbuild lib/browser.mjs --bundle --minify --format=iife --global-name=CodeshapeEmbed --outfile=dist/codeshape-embed.min.js",
+    "test": "node --test test/*.test.mjs"
   },
   "license": "MIT",
-  "author": "Andrew Soon",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/andrewsoonqn/codeshape-open.git"
-  },
-  "bugs": {
-    "url": "https://github.com/andrewsoonqn/codeshape-open/issues"
-  },
-  "homepage": "https://github.com/andrewsoonqn/codeshape-open#readme",
+  "author": "justjosh (fork); engine by Andrew Soon",
   "keywords": [
     "adhd",
     "reading",
     "accessibility",
     "prose",
-    "cli"
-  ]
+    "cli",
+    "vstf",
+    "readability",
+    "claude"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  },
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./browser": "./lib/browser.mjs",
+    "./dist": "./dist/codeshape-embed.min.js"
+  },
+  "files": [
+    "index.mjs",
+    "codeshape.mjs",
+    "lib/",
+    "dist/",
+    "cli.mjs",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justjosh/codeshape-embed.git"
+  },
+  "homepage": "https://github.com/justjosh/codeshape-embed#readme",
+  "bugs": {
+    "url": "https://github.com/justjosh/codeshape-embed/issues"
+  }
 }
