@@ -24,7 +24,7 @@ Second paragraph.
 ```
 
 - Keep the `<script>` tag after the `<pre>`, and pin the version (`@0.1`).
-- The default is the reading style (normal font, no line numbers). Use `<pre data-cs data-style="code">` only when the user asks for the code look.
+- Style: editor (default: monospace, numbered, the codeshape look) or page (normal font, no line numbers). Use `<pre data-cs data-style="page">` when the user asks for page style ("/codeshape page") or their saved preferences say to use page style for codeshape; otherwise plain `<pre data-cs>`.
 - No CSS, no extra markup, no inline script. The script styles itself and follows light and dark mode.
 - Put one short sentence of normal text before the widget; anything that is not prose (code, tables, commands, links to click) goes in the normal reply after it.
 - If the visualizer is not available, answer normally in prose, written one clause per line.

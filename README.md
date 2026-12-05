@@ -8,7 +8,7 @@ codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/co
 
 - **Importance markers.** Wrap a phrase in `==double equals==` (the same as Obsidian highlights) or `**bold**` and it renders as a highlighted key idea. The engine colours grammar; the markers let an author, or an AI writing the text, flag *meaning*.
 - **An embeddable renderer.** One script tag turns every `<pre data-cs>` on a page into shaped prose that fits its container, follows light and dark mode, and folds by paragraph.
-- **Two styles.** `reading` (the default) uses the page's own font with section headings and natural wrapping, for everyday and research reading. `code` keeps codeshape's monospace, numbered look.
+- **Two styles.** `editor` (the default) keeps codeshape's monospace, numbered look. `page` uses the page's own font with section headings and natural wrapping, for everyday and research reading.
 - **A DOM-free package API** for Node, bundlers and editor plugins.
 
 ## Use it on a page
@@ -22,21 +22,21 @@ Plain prose goes here. Mark the ==key idea== in each paragraph.
 
 ### Choosing a style
 
-Reading style is the default, so a plain `<pre data-cs>` gives you that. Add `data-style="code"` for the code look:
+Editor style is the default, so a plain `<pre data-cs>` looks like codeshape. Add `data-style="page"` for a normal-page look:
 
 ```html
-<pre data-cs>                     <!-- reading: page font, headings, no line numbers -->
-<pre data-cs data-style="code">   <!-- code: monospace, numbered lines -->
+<pre data-cs>                     <!-- editor: monospace, numbered lines -->
+<pre data-cs data-style="page">   <!-- page: page font, headings, no line numbers -->
 ```
 
-Each block on a page can use either style. From code, pass `style`: `renderHTML(text, { style: "code" })`. With Claude, ask for it: "/codeshape in code style".
+Each block on a page can use either style. From code, pass `style`: `renderHTML(text, { style: "page" })`. With Claude, add the style: "/codeshape page", or save it as your preference (see below).
 
 Optional attributes on the `<pre>`:
 
 | Attribute | Values | Default |
 | --- | --- | --- |
-| `data-style` | `reading` (page font, browser wrapping, section headings) or `code` (monospace, numbered lines) | `reading` |
-| `data-numbers` | `true` / `false` | off for reading, on for code |
+| `data-style` | `editor` (monospace, numbered lines) or `page` (page font, browser wrapping, section headings) | `editor` |
+| `data-numbers` | `true` / `false` | on for editor, off for page |
 | `data-colors` | `true` / `false` (false keeps only the key-idea highlights) | `true` |
 | `data-width` | `auto`, `narrow` (40), `normal` (56), `wide` (76), or a number: how long a clause can get before it breaks | `auto` (fits the container) |
 
@@ -51,8 +51,8 @@ import { shape, renderHTML, toText, CSS } from "codeshape-embed";
 
 const { rows } = shape("Some prose with a ==key idea== in it.", { width: 56 });
 console.log(toText(rows));          // plain, indented text
-const html = renderHTML(text);                      // reading style (default)
-const code = renderHTML(text, { style: "code" });   // code style
+const html = renderHTML(text);                      // editor style (default)
+const page = renderHTML(text, { style: "page" });   // page style
 // Both return an HTML string; add CSS once to style it.
 ```
 
@@ -60,7 +60,7 @@ const code = renderHTML(text, { style: "code" });   // code style
 
 ## Use it with Claude
 
-`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` or "codeshape this"; it answers in reading style unless you ask for "code style".
+`skill/codeshape/SKILL.md` is a skill that teaches Claude to answer in this format. Claude writes ordinary prose with a few `==markers==`, and the hosted script does the shaping and colouring, so it costs barely more than a normal reply. Ask for it with `/codeshape` (editor style) or `/codeshape page`. To make page style your default, tell Claude "remember: for codeshape, use page style"; the skill follows that saved preference.
 
 ## Colour key
 

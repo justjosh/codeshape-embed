@@ -66,16 +66,21 @@ test("width aliases resolve", () => {
   assert.equal(resolveWidth("nonsense"), 56);
 });
 
-test("reading style is the default: no line numbers, reading class", () => {
+test("editor style is the default: numbered lines, editor class", () => {
   const html = renderHTML("A short sentence.");
-  assert.match(html, /class="cs cs-reading"/);
-  assert.doesNotMatch(html, /cs-n/);
+  assert.match(html, /class="cs cs-editor"/);
+  assert.match(html, /class="cs-n">1</);
 });
 
-test("code style numbers lines; numbers can be overridden either way", () => {
-  assert.match(renderHTML("A short sentence.", { style: "code" }), /class="cs-n">1</);
-  assert.doesNotMatch(renderHTML("A short sentence.", { style: "code", numbers: false }), /cs-n/);
-  assert.match(renderHTML("A short sentence.", { numbers: true }), /cs-n/);
+test("page style hides line numbers; numbers can be overridden either way", () => {
+  assert.match(renderHTML("A short sentence.", { style: "page" }), /class="cs cs-page"/);
+  assert.doesNotMatch(renderHTML("A short sentence.", { style: "page" }), /cs-n/);
+  assert.match(renderHTML("A short sentence.", { style: "page", numbers: true }), /cs-n/);
+  assert.doesNotMatch(renderHTML("A short sentence.", { numbers: false }), /cs-n/);
+});
+
+test("unknown styles fall back to editor", () => {
+  assert.match(renderHTML("A short sentence.", { style: "fancy" }), /cs-editor/);
 });
 
 test("wrap: false keeps clause breaks but never splits a clause across rows", () => {
@@ -90,10 +95,10 @@ test("wrap: false keeps clause breaks but never splits a clause across rows", ()
   );
 });
 
-test("reading style drops the # from headings; code style keeps it", () => {
+test("page style drops the # from headings; editor style keeps it", () => {
   const text = "# Why bread rises\n\nYeast turns sugar into gas.";
-  assert.match(renderHTML(text), /cs-h[^>]*><span class="cs-t"><span class="h">Why bread rises/);
-  assert.match(renderHTML(text, { style: "code" }), /<span class="hash">#<\/span> Why bread rises/);
+  assert.match(renderHTML(text, { style: "page" }), /cs-h[^>]*><span class="cs-t"><span class="h">Why bread rises/);
+  assert.match(renderHTML(text), /<span class="hash">#<\/span> Why bread rises/);
 });
 
 test("colors: false adds the plain class but keeps key-idea marks", () => {
