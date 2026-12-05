@@ -12,7 +12,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "license": "MIT",
-  "author": "Josh (fork maintainer); engine by Andrew Soon",
+  "author": "justjosh (fork); engine by Andrew Soon",
   "keywords": [
     "adhd",
     "reading",
@@ -40,5 +40,13 @@
     "dist/",
     "cli.mjs",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justjosh/codeshape-embed.git"
+  },
+  "homepage": "https://github.com/justjosh/codeshape-embed#readme",
+  "bugs": {
+    "url": "https://github.com/justjosh/codeshape-embed/issues"
+  }
 }

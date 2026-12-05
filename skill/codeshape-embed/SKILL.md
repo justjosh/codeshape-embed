@@ -20,7 +20,7 @@ First paragraph of plain prose, with the ==key idea== marked.
 
 Second paragraph.
 </pre>
-<script src="https://cdn.jsdelivr.net/gh/__OWNER__/__REPO__@0.1/dist/codeshape-embed.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
 - Keep the `<script>` tag after the `<pre>`, and pin the version (`@0.1`).
@@ -60,7 +60,7 @@ Spring Boot auto-configuration works by scanning the classpath for known librari
 
 The condition most defaults use is a missing-bean check, so when you declare a bean of the same type ==your bean wins== and the default quietly backs off. If you want both, give yours a different type or qualifier.
 </pre>
-<script src="https://cdn.jsdelivr.net/gh/__OWNER__/__REPO__@0.1/dist/codeshape-embed.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
 Then, in the normal reply after the widget: the `@ConditionalOnMissingBean` snippet, if useful.

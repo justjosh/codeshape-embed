@@ -16,7 +16,7 @@ codeshape-embed is a fork of [codeshape-open](https://github.com/andrewsoonqn/co
 <pre data-cs>
 Plain prose goes here. Mark the ==key idea== in each paragraph.
 </pre>
-<script src="https://cdn.jsdelivr.net/gh/__OWNER__/__REPO__@0.1/dist/codeshape-embed.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
 Optional attributes on the `<pre>`:

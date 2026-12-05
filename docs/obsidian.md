@@ -6,7 +6,7 @@ and HTML rendering are DOM-free.
 ## Shape of the plugin
 
 - **Repo:** its own repository (Obsidian's community list expects `manifest.json`, `main.js` and `styles.css` at the root of a plugin repo).
-- **Dependency:** `codeshape-embed` from npm, or from GitHub at a tag (`github:__OWNER__/__REPO__#v0.1.0`).
+- **Dependency:** `codeshape-embed` from npm, or from GitHub at a tag (`github:justjosh/codeshape-embed#v0.1.0`).
 - **Code block:** register a processor for ```` ```codeshape ```` fenced blocks:
 
   ```ts
