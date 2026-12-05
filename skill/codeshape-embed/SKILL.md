@@ -49,18 +49,18 @@ Wrap the phrase that carries the meaning in `==double equals==` (or `**bold**`).
 
 ## Example
 
-User: codeshape this: why does Spring Boot back off its default beans?
+User: codeshape this: why do I feel worse when my coffee wears off?
 
 Here it is, shaped:
 
 ```html
-<h2 class="sr-only">Why Spring Boot's default beans back off when you define your own.</h2>
+<h2 class="sr-only">Why the end of a coffee can leave you more tired than before.</h2>
 <pre data-cs>
-Spring Boot auto-configuration works by scanning the classpath for known libraries, then registering beans ==conditionally==, which means each default only applies when nothing else has claimed that role.
+Caffeine keeps you alert by blocking adenosine, a chemical that builds up the longer you are awake and makes you feel sleepy. It doesn't stop adenosine being made, though, so ==the tiredness keeps building in the background== while the caffeine hides it.
 
-The condition most defaults use is a missing-bean check, so when you declare a bean of the same type ==your bean wins== and the default quietly backs off. If you want both, give yours a different type or qualifier.
+When the caffeine wears off, all of that adenosine can act at once, which is why the slump often feels worse than if you had skipped the coffee. Having it earlier in the day, or a smaller second cup, ==softens the drop== rather than delaying it.
 </pre>
 <script src="https://cdn.jsdelivr.net/gh/justjosh/codeshape-embed@0.1/dist/codeshape-embed.min.js"></script>
 ```
 
-Then, in the normal reply after the widget: the `@ConditionalOnMissingBean` snippet, if useful.
+Anything that isn't prose (a table, a list of sources, a command) goes in the normal reply after the widget.

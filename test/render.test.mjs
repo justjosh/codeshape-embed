@@ -3,27 +3,28 @@ import assert from "node:assert/strict";
 import { shape, renderHTML, toText, applyMarkers, resolveWidth } from "../index.mjs";
 
 const SAMPLE =
-  "The JVM loads classes lazily, which means ==static initialisers== run only when a class is first used. " +
-  "This matters because **a slow initialiser** can stall a request that happens to touch it first, and it will not show up in startup profiling.";
+  "Caffeine keeps you alert by blocking adenosine, which means ==the tiredness signal== never quite reaches your brain. " +
+  "This matters because **the adenosine keeps building** while you feel fine, and when the caffeine wears off it can all act at once.";
 
 test("shapes prose into clause rows (golden output)", () => {
   assert.equal(
-    toText(shape(SAMPLE, { width: 48 }).rows),
+    toText(shape(SAMPLE, { width: 52 }).rows),
     [
-      "The JVM loads classes lazily,",
-      "  which means static initialisers run only",
-      "    when a class is first used.",
-      "This matters because a slow initialiser can",
-      "  stall a request that happens to touch it first,",
-      "  and it will not show up in startup profiling.",
+      "Caffeine keeps you alert by blocking adenosine,",
+      "  which means the tiredness signal never quite",
+      "    reaches your brain.",
+      "This matters because the adenosine keeps building",
+      "  while you feel fine,",
+      "  and when the caffeine wears off it can all act at",
+      "    once.",
     ].join("\n")
   );
 });
 
 test("==x== and **x** both become <mark class=key>", () => {
-  const html = shape(SAMPLE, { width: 48 }).rows.map((r) => r.html).join("\n");
-  assert.match(html, /<mark class="key">static initialisers<\/mark>/);
-  assert.match(html, /<mark class="key">a slow initialiser<\/mark>/);
+  const html = shape(SAMPLE, { width: 52 }).rows.map((r) => r.html).join("\n");
+  assert.match(html, /<mark class="key">the tiredness signal<\/mark>/);
+  assert.match(html, /<mark class="key">the adenosine keeps building<\/mark>/);
   assert.doesNotMatch(html, /==|\*\*/);
 });
 
