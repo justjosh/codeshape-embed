@@ -44,7 +44,7 @@ export function bareWord(word) {
  * do not end a sentence.
  */
 export function splitSentences(text) {
-  const parts = text.split(/(?<=[.!?\u2026]["\u201D\u2019')\]]*)\s+(?=["\u201C\u2018(\[]?[A-Z0-9])/);
+  const parts = text.split(/(?<=[.!?\u2026]["\u201D\u2019')\]\uE001]*)\s+(?=[\uE000]?["\u201C\u2018(\[]?[\uE000]?[A-Z0-9])/);
   const out = [];
   for (const part of parts) {
     const prev = out[out.length - 1];
@@ -187,13 +187,15 @@ export function wrapLine(text, width) {
  */
 export function highlight(text, sentenceStart) {
   const RE =
-    /(https?:\/\/[^\s)]+)|(\u201C[^\u201D]{1,240}\u201D|"[^"\n]{1,240}"|\u2018[^\u2019]{1,240}\u2019)|([$€£]?\d+(?:[.,:]\d+)*(?:%|k|K|m|M|bn|B|x|st|nd|rd|th|s)?)|([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'\u2019\-]*\*?)|(\s+)|([^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g;
+    /([])|(https?:\/\/[^\s)]+)|(\u201C[^\u201D]{1,240}\u201D|"[^"\n]{1,240}"|\u2018[^\u2019]{1,240}\u2019)|([$€£]?\d+(?:[.,:]\d+)*(?:%|k|K|m|M|bn|B|x|st|nd|rd|th|s)?)|([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'\u2019\-]*\*?)|(\s+)|([^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g;
   let html = "";
   let first = sentenceStart;
   let m;
   while ((m = RE.exec(text))) {
-    const [tok, url, str, num, word, ws, punct] = m;
-    if (url) html += `<span class="u">${escapeHtml(url)}</span>`;
+    const [tok, mark, url, str, num, word, ws, punct] = m;
+    // Emphasis markers: callers may wrap spans in U+E000 ... U+E001 (private use).
+    if (mark) html += mark === "\uE000" ? '<mark class="key">' : "</mark>";
+    else if (url) html += `<span class="u">${escapeHtml(url)}</span>`;
     else if (str) html += `<span class="s">${escapeHtml(str)}</span>`;
     else if (num) html += `<span class="nu">${escapeHtml(num)}</span>`;
     else if (word) {
